@@ -1,0 +1,157 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nouvel article</title>
+    <!-- Css for Confirm Box -->
+    <link rel="stylesheet" href="css/really-simple-jquery-dialog.css">
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles/web-app.css">
+  </head>
+  <body class="{{dark_mode}}">
+<!-- Barre de recherche -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <a class="navbar-brand" href="#"><img src="logo.png" alt="UCLOUVAIN" width="175px"></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li>
+        <a class="nav-link" href="liste.html">Article </a>
+      </li>
+      <li  >
+        <a class="nav-link" href="utilisateur.html">User</a>
+      </li>
+    <li class="nav-item active">
+        <a class="nav-link" href="newArticle.html">New Article </a>
+      </li>
+    </ul>
+  </div>
+  <p class="names">{{utilisateur}}</p>
+</nav>
+      
+<br></br>
+<br></br> 
+<h2 class="title">Ajouter un nouvel article:</h2>
+<br>
+<div class="container">
+
+  <form action="addArticle" method="POST" enctype="multipart/form-data" >
+    <div class="row">
+      <div class="nom" style="margin-top:-4px;">
+        <label for="subject"><div class="form">Titre</div></label>
+      </div>
+      <div class="txt">
+        <input autocomplete="off" class="form-control" name="titre" type="text" placeholder="Votre Titre" id="example-text-input" maxlength="50">
+      
+      </div>
+    </div>
+    <div class="wrongStyle">{{wrongTitle}}</div>
+    <div class="row">
+      <div class="nom" style="margin-top:-4px;">
+        <label for="subject"><div class="form">Prix</div></label>
+      </div>
+      <div class="txt">
+        <input class="form-control" name="prix" type="number" placeholder="Votre Prix" id="example-number-input" min="1" maxlength="10">
+      
+      </div>
+    </div>
+    <div class="wrongStyle">{{wrongPrice}}</div>
+    <div class="row">
+      <div class="nom" style="margin-top:-4px;">
+        <label for="subject"><div class="form">Type</div></label>
+      </div>
+      <div class="txt">
+        <select name="type" class="custom-select mb-2 mr-sm-2 mb-sm-0" id="inlineFormCustomSelect">
+          <option selected value="Mode">Mode</option>
+          <option value="Multimédia">Multimédia</option>
+          <option value="Véhicules">Véhicules</option>
+          <option value="Animaux">Animaux</option>
+          <option value="Maison">Maison</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="nom">
+        <label for="subject"><div class="form">Adresse</div></label>
+      </div>
+      <div class="txt">
+        <textarea id="subject" name="adresse" placeholder="Votre Adresse" style="height:100px"></textarea>
+      </div>
+    </div>
+    <div class="wrongStyle" style="margin-top:0.5%;">{{wrongAdress}}</div>
+  <div class="row">
+    <div class="nom">
+      <label for="subject"><div class="form">Description</div></label>
+    </div>
+    <div class="txt">
+      <textarea id="subject" name="description" placeholder="Votre Description" style="height:200px"></textarea>
+    </div>
+  </div>
+  <div class="wrongStyle" style="margin-top:0.5%;">{{wrongDescription}}</div>
+  <div class="row">
+  <div class="nom">
+    <label for="subject"><div class="form">Image</div></label>
+  </div>
+  <div class='file-input'>
+    <input type='file' name="pic">
+    <span class='button'>Choisir</span>
+    <span class='label' data-js-label>Aucun fichier choisi</label>
+  </div>
+  </div> 
+  <div class="wrongStyle" style="margin-top:0.5%;">{{wrongPicture}}</div>
+  <div class="row" style="padding-left:16.25%;padding-top:1%;">
+    <input type="submit" id="showAlert" value="Soumettre" style="float:right;">
+  </div>
+  </form>
+</div>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+  
+  
+  <div id="testAlert"></div>
+
+
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script type="text/javascript" src="js/really-simple-jquery-dialog.js"></script>
+  <script type="text/javascript">
+     if("articleCréé"=="true"){
+      $('#testAlert').simpleAlert2({
+        message: "Votre Incident a bien été ajouté"
+      });
+    }
+  </script>
+  <script>
+  // Source: https://codepen.io/rstacruz/pen/YNMKOq
+  // Also see: https://www.quirksmode.org/dom/inputfile.html
+
+  var inputs = document.querySelectorAll('.file-input')
+  
+  for (var i = 0, len = inputs.length; i < len; i++) {
+    customInput(inputs[i])
+  }
+  
+  function customInput (el) {
+    const fileInput = el.querySelector('[type="file"]')
+    const label = el.querySelector('[data-js-label]')
+    
+    fileInput.onchange =
+    fileInput.onmouseout = function () {
+      if (!fileInput.value) return
+      
+      var value = fileInput.value.replace(/^.*[\\\/]/, '')
+      el.className += ' -chosen'
+      label.innerText = value
+    }
+  }
+</script>
+  <br></br>
+  </body>
+</html>

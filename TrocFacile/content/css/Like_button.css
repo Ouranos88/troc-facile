@@ -1,0 +1,69 @@
+/* Source https://codepen.io/mindstorm/pen/aZZvKq */
+.heart-btn{
+  margin-top:0.5%;
+  margin-left:45.5%;
+  margin-bottom:0px;
+  position:relative;
+  top: 0%;
+  left: 50%;
+  width:8.5%;
+  height:1%;
+  transform: translate(-50%,-50%);
+
+}
+.content{
+  padding: 13px 16px;
+  display: flex;
+  border: 2px solid #eae2e1;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color:rgb(255, 255, 255);
+
+  
+}
+.content.heart-active{
+  border-color: #f9b9c4;
+  background: #fbd0d8;
+}
+.heart{
+  position: absolute;
+  background: url("img.png") no-repeat;
+  background-position: left;
+  background-size: 2900%;
+  height: 62.5px;
+  width: 62.5px;
+  top: 50%;
+  left: 27%;
+  transform: translate(-50%,-50%);
+}
+.text{
+  font-size: 21px;
+  margin-left: 10px;
+  color: grey;
+  font-family: 'Montserrat',sans-serif;
+}
+.numb{
+  font-size: 21px;
+  margin-left: 0px;
+  font-weight: 600;
+  color: #928689;
+  font-family: sans-serif;
+}
+.numb.heart-active{
+  color: #000;
+}
+.text.heart-active{
+  color: #000;
+}
+.heart.heart-active{
+  animation: animate .8s steps(28) 1;
+  background-position: right;
+}
+@keyframes animate {
+  0%{
+    background-position: left;
+  }
+  100%{
+    background-position: right;
+  }
+}

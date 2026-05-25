@@ -1,0 +1,309 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Liste d'articles</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles/web-app.css">
+    <link rel="stylesheet" href="css/Like_button.css">
+    <link rel="stylesheet" href="css/Zoom_image.css">
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+  </head>
+  <body id="imthebody" >
+    <!-- Barre de recherche -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <a class="navbar-brand" href="#"><img src="logo.png" alt="UCLOUVAIN" width="175px"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="liste2.html">Article</a>
+            </li>
+            <li>
+              <a class="nav-link" href="connection.html" >Connection </a>
+            </li>
+            </ul>
+            <form class="form-inline my-2 my-lg-0" action="search2" method="POST">
+              <input class="form-control mr-sm-2" type="search"  value="" name="search" placeholder="Search">
+              <input  type="search"  value="{{type}}" name="type_search" placeholder="Search" style="display:none;">
+              <button class="btn btn-outline-light my-2 my-sm-0" type="submit" value="rechercher">Rechercher</button>
+            <p class="names">{{utilisateur}}</p>
+          </form>
+          </div>
+
+    </nav>
+      <!-- Horloge : afficher heure :hover -->
+      <br></br>
+      <div id="date">
+      <ul>
+      <li><a>Jour Actuel : </a></li>
+      <li>
+      <div id="hover">
+      <div id="date2">
+      <script language = "JavaScript" type = "text/javascript">
+      jours = new Array('Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'); 
+      
+       var aujourdhui = new Date(); 
+       var result = jours[aujourdhui.getDay()] + " " + aujourdhui.getDate() + "/" + (aujourdhui.getMonth()+1) + "/" + aujourdhui.getFullYear(); 
+       document.write(result);
+      </script>
+      </div>
+      <div id="hour"><script language = "JavaScript" type = "text/javascript">
+      
+       var aujourdhui = new Date(); 
+       var result = aujourdhui.getHours() + ":" + aujourdhui.getMinutes() + "." + aujourdhui.getSeconds(); 
+       document.write(result);
+      </script></div>
+      </div>
+      </li>
+      </ul>
+      </div>
+      
+      
+      <!-- Texte -->
+      <h2 id="hover"class="white h2 ">Bonjour</h2>
+      <br>
+      <h5 class="soustexte white">Ici vous pourrez trouver l'ensemble des articles ajoutés</h5>
+      <br>
+      <!-- (pour le dev) class sympa a utiliser : container starter-template lead-->
+      <h2 class="white margin">Ensemble des articles:</h2>
+      <br>
+      <div id="plainte" class="container boite">
+      
+      
+        <!-- Bouton de tri/catégorie-->
+        <div class="dropdown" >
+          <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+            Catégories
+          </a>
+          <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+            <a class="dropdown-item" href="#" id="Mode" onclick="tri('Mode')">Mode</a>
+            <a class="dropdown-item" href="#" id="Multimédia" onclick="tri('Multimédia')">Multimédia</a>
+            <a class="dropdown-item" href="#" id="Véhicules" onclick="tri('Véhicules')">Véhicules</a>
+            <a class="dropdown-item" href="#" id="Animaux" onclick="tri('Animaux')">Animaux</a>
+            <a class="dropdown-item" href="#" id="Maison" onclick="tri('Maison')">Maison</a>
+          </div>
+      
+      <div class="align-right" style="float:right;">
+          <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Tri
+          </a>
+          <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+            <a class="dropdown-item" href="#" id="Date-1" onclick="tri2('Date',-1)" >Tri: Plus récent</a>
+            <a class="dropdown-item" href="#" id="Date1" onclick="tri2('Date',1)">Tri: Plus ancienne</a>
+            <a class="dropdown-item" href="#" id="like-1" onclick="tri2('like',-1)">Tri: Plus liker</a>
+            <a class="dropdown-item" href="#" id="like1" onclick="tri2('like',1)">Tri: Moins liker</a>
+            <a class="dropdown-item" href="#" id="prix1" onclick="tri2('prix',1)">Tri: Prix croissant</a>
+            <a class="dropdown-item" href="#" id="prix-1" onclick="tri2('prix',-1)">Tri: Prix décroissant</a>
+          </div>
+        </div>
+        </div>
+      
+      
+        <!--création titre cellule tableau-->
+          <table width="90%" clas="list_tb" >
+            <tr>
+              <th>Image</th>
+              <th>Description</th>
+            </tr>
+      
+      
+            <!-- Liste Article : Image+Zoom-->
+            {{#table}}
+            <tr >
+            <div class="liked" style="display: none;">Count</div>
+            <td width="15%">
+                <ul class="enlarge">
+                <li>
+                <div class="img_article">
+                <img src="data:image/png;base64,{{data}}" alt="Dechairs">
+                </div>
+                <span>
+                <img src="data:image/png;base64,{{data}}" alt="Deckchairs" ><br/>Image Article
+                </span>
+                </li>
+                </ul>
+              </td>   
+            <td>
+      
+      
+               <!-- Liste Article : création form qui redirige vers l'article-->
+              <script>
+                var elements = document.getElementsByClassName('liked');
+                var liked="";
+                var id=(elements.length-1);
+                var ligne="";
+                var id_article="";
+                ligne+='<div class="bigdiv" id=article'+String(id)+'>';
+                ligne+='<form method="post" action="monarticle" id=form'+String(id)+' style="display: none;">';
+                document.write(ligne)
+              </script>
+               <input type="text" name="id" value="{{_id}}" style="display: none;">
+              </form>
+      
+      
+               <!-- Liste Article : titre-->
+              <div class="titre_article">{{titre}}</div>
+      
+      
+               <!-- Liste Article : Création Bouton Like (id personnalisé pour chaque bouton)-->
+              <div class="heart-btn">
+              <script>
+                var elements = document.getElementsByClassName('liked');
+                var idform='{{_id}}';
+                var like='{{like}}';
+                var likes = like;
+                var id=(elements.length-1)*4;
+                var form_like="form_like"+String(id)
+                var form_like2="form_likedeux"+String(id)
+                for(let i=0; i<elements.length; i++) {
+                liked=elements[i].textContent;
+              }
+                if (parseInt(like)>999){
+                  likes=String(Math.round((parseInt(like)/1000)*10)/10)+"k";
+                }
+                if ('{{likeName}}'.split(",").includes('{{utilisateur}}')==true){
+                var lines ='<div class="content heart-active" id='+id+'>'
+                lines+='<span class="heart heart-active"id='+String(id+1)+'></span>'
+                lines+='<span class="text heart-active"id='+String(id+2)+'></span>'
+                lines+='<span class="numb heart-active"id="'+String(id+3)+'">'+likes+'</span>'
+                lines+='<div id="real_like'+String(id+3)+'" style="display:none;">'+like+'</div>'
+                lines+= '</div>'
+                }
+                else{
+                var lines ='<div class="content" id='+id+'>'
+                lines+='<span class="heart"id='+String(id+1)+'></span>'
+                lines+='<span class="text"id='+String(id+2)+'></span>'
+                lines+='<span class="numb"id="'+String(id+3)+'">'+likes+'</span>'
+                lines+='<div id="real_like'+String(id+3)+'" style="display:none;">'+like+'</div>'
+                lines+= '</div>'
+                }
+                lines+='<form method="post" action="postform" id="'+form_like+'" target="uploader_iframe"style="display: none;">'
+                lines+='<input type="text" name="id" value="'+idform+'" style="display: none;">'
+                lines+='</form>'
+                lines+='<form method="post" action="postform2" id="'+form_like2+'" target="uploader_iframe" style="display: none;">'
+                lines+='<input type="text" name="id" value="'+idform+'" style="display: none;">'
+                lines+='</form>'
+                lines+='<iframe id="uploader_iframe" name="uploader_iframe" style="display: none;"></iframe>'
+                document.write(lines)
+              </script> 
+      
+      
+            <!-- Liste Article : Infos-->
+            </div><div class="prix_article">Prix: {{prix}}€</div><div class="contain_article"><div>{{Name}}</div><div>Adresse: {{Adresse}}</div><div>Date: {{Date}}</div></div> </div></td>       
+          </tr>
+            {{/table}}
+          </table>
+      </div>
+      
+      <!--Formulaire à envoyer quand on trie la bdd-->
+      <form method="get" action="tri" id="sendtri" style="display:none;">
+        <input type="text" name="type" id="inputype" value="{{type}}" ></input>
+        <input type="text" name="tri" id="inputri" value="" ></input>
+        <input type="text" name="plusoumoins" id="inputplusoumoins" value="" ></input>
+      </form>
+      
+      
+      
+      <!-- onclick envoyer formulaire pour tri -->
+      <script>
+      function tri(x){
+        document.getElementById("inputype").setAttribute('value',String(x));
+        document.getElementById("sendtri").submit();
+      }
+      function tri2(y,z){
+        document.getElementById("inputri").setAttribute('value',String(y))
+        document.getElementById("inputplusoumoins").setAttribute('value',String(z))
+        document.getElementById("sendtri").submit();
+      }
+      </script>
+      
+      
+      <!-- changer style de catégorie et tri choisi-->
+      <script>
+        document.getElementById('{{type}}').style="background-color:lightgray;border:thick double black;"
+        document.getElementById('{{tri}}').style="background-color:lightgray;border:thick double black;"
+      </script>
+
+
+      <!-- Popup quand article pas trouvé ou aucun article dans la catégorie Source:https://codepen.io/lqjoo/pen/LrpNRg-->
+      <div class="modal" id="popuptostop" style="display:none;border:4mm ridge #f2f2f2;" >
+        <div class="settings">
+          <div class="overlay">
+          <script>
+            if (String('{{search_result}}')=="special" || String('{{search_result}}').length>20 ){
+              var x=""
+            }
+            else if (String('{{search_result}}')=="" && String('{{search_alert}}')==""){
+              var x ='{{type}}'
+            }
+            else if ('{{search_alert}}'=="true"){
+            var x ='{{search_result}}'
+            }
+            lines="";
+            lines+='<div class="paragraph"><h1><div class="h1-underline" id="underline" style="color:black;">Alerte</div></h1><div id="txtvalue"></div>'+x+'</div>'
+            document.write(lines);
+          </script>
+          <button type="button" class="btn btn-light" id="btnalert" style="position:relative;left:44%;bottom:5%;background-color: rgb(200, 200, 200);" onclick="closepopup()">Ok</button>'
+      </div>
+      </div>
+      </div>
+
+<!-- Vérifier si article dans catégorie ou recherche impossible ==> send alert-->
+<script>
+    if(String('{{search_result}}')=="cantBuy"){
+        document.getElementById("txtvalue").innerHTML="Vous ne pouvez pas acheter votre propre article";
+        document.getElementById("popuptostop").style.display="block"
+      }
+     else if('{{table}}'[0]==undefined){
+
+
+      if('{{search_result}}'.length>20){
+        document.getElementById("txtvalue").innerHTML="Votre recherche est trop longue, maximum 20 caractères";
+      }
+      else if (String('{{search_result}}')=="special"){
+        document.getElementById("txtvalue").innerHTML="Caractères spéciaux interdits";
+      }
+      else if (String('{{search_result}}')=="" && String('{{search_alert}}')==""){
+        document.getElementById("txtvalue").innerHTML="Aucun résultat pour la catégorie"
+      }
+      else{
+      document.getElementById("txtvalue").innerHTML="Aucun résultat pour la recherche";
+      }
+      document.getElementById("popuptostop").style.display="block";
+    }
+
+    
+  
+</script>
+
+<!-- fonction pour fermer le popup-->
+<script>
+  function closepopup(){
+    document.getElementById("popuptostop").style="display:none;"
+  }
+</script>
+
+<!-- Dark Mode-->
+<script>
+  if (document.getElementById("imthebody").className=="dark"){
+    document.getElementById("btnalert").className="btn btn-dark";
+    document.getElementById("underline").style="color:white;border-bottom:thick double white;"
+    document.getElementById("txtvalue").style.color="white"
+    document.getElementById("popuptostop").style.border="4mm ridge rgb(10,87,90)";
+  }
+</script>
+      <br></br>
+      </body>
+      </html>
+      

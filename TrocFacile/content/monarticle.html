@@ -1,0 +1,199 @@
+<!doctype html>
+<script>
+  window.addEventListener( "pageshow", function ( event ) { var historyTraversal = event.persisted || ( typeof window.performance != "undefined" && window.performance.navigation.type === 2 ); if ( historyTraversal ) {  window.location.reload(); } });
+  if(performance.navigation.type == 2){ location.reload(true); }
+  </script>
+<html lang="en">
+  <head>
+    <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+    <META HTTP-EQUIV="Expires" CONTENT="-1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon article</title>
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles/web-app.css">
+    <link rel="stylesheet" href="css/Like_button.css">
+    <link rel="stylesheet" href="css/Zoom_image.css">
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+  </head>
+  <body id="imthebody" class="{{dark_mode}}">
+
+
+    
+    <!-- Barre de recherche -->
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <a class="navbar-brand" href="#"><img src="logo.png" alt="UCLOUVAIN" width="175px"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="liste.html">Article </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="utilisateur.html">User</a>
+            </li>
+          <li class="nav-item">
+              <a class="nav-link" href="newArticle.html">New Article </a>
+            </li>
+          </ul>
+        </div>
+        <p class="names">{{utilisateur}}</p>
+      </nav>
+
+
+
+      <!-- Horloge : afficher heure :hover -->
+<br></br>
+<div id="date">
+<ul>
+<li><a>Jour Actuel : </a></li>
+<li>
+<div id="hover">
+<div id="date2">
+<script language = "JavaScript" type = "text/javascript">
+jours = new Array('Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'); 
+
+ var aujourdhui = new Date(); 
+ var result = jours[aujourdhui.getDay()] + " " + aujourdhui.getDate() + "/" + (aujourdhui.getMonth()+1) + "/" + aujourdhui.getFullYear(); 
+ document.write(result);
+</script>
+</div>
+<div id="hour"><script language = "JavaScript" type = "text/javascript">
+
+ var aujourdhui = new Date(); 
+ var result = aujourdhui.getHours() + ":" + aujourdhui.getMinutes() + "." + aujourdhui.getSeconds(); 
+ document.write(result);
+</script></div>
+</div>
+</li>
+</ul>
+</div>
+<br></br>
+<br></br>
+
+<div id="plainte" class="container boite" style="width:100%;">
+    <table width="90%" height="55%"  >
+      <tr>
+        <th>Image</th>
+        <th>Description</th>
+      </tr>
+
+
+      <!-- Liste Article : Image+Zoom-->
+      {{#table}}
+      <tr >
+      <div class="liked" style="display: none;">Count</div>
+      <td width="30%" style="border:none;">
+          <ul class="enlarge">
+          <li>
+          <div class="img_article">
+            <div id="fullsize">
+          <img src="data:image/png;base64,{{data}}" alt="Dechairs">
+        </div>
+          </div>
+          <span>
+          <img src="data:image/png;base64,{{data}}" alt="Deckchairs" ><br/>Image Article
+          </span>
+          </li>
+          </ul>
+        </td>   
+      <td style="border:none;" >
+
+
+         <!-- Liste Article : création form qui redirige vers l'article-->
+        <script>
+          var elements = document.getElementsByClassName('liked');
+          var liked="";
+          var id=(elements.length-1);
+          var ligne="";
+          var id_article="";
+          ligne+='<div class="bigdiv" id="article'+String(id)+'"style="width:687px; min-width:687px;">';
+          ligne+='<form method="post" action="monarticle" id=form'+String(id)+' style="display: none;">';
+          document.write(ligne)
+        </script>
+         <input type="text" name="id" value="{{_id}}" style="display: none;">
+        </form>
+
+         <!-- Liste Article : titre-->
+
+         <div id="align-top" style="max-width:65vw">
+        <div  class="titre_article_myarticle" id="getTitle">{{titre}}</div >
+
+      <!-- Liste Article : Infos-->
+      <div class="prix_article_myarticle">Prix: {{prix}}€</div ><div  class="contain_article"><div id="getName" >{{Name}}</div  ><div  >Adresse: {{Adresse}}</div  ><div  >Date: {{Date}}</div  ><hr class="lightone" id="hrx"><div class="titre_article_myarticle">Description :</div><div   class="desc">     {{description}} </div></div></div></td>       
+        
+    </tr>
+      {{/table}}
+    </table>
+
+    <!-- Button Contacter le vendeur-->
+    <div style="display:block;padding-left:85%;padding-top:1%;position:relative;"><button type="submit" class="btn btn-dark" style="font-size: 15px;" onclick="Buy()" >Contacter le vendeur</button>
+    </div>
+</div>
+
+<br></br>
+
+
+
+<!-- Popup quand "contacter le vendeur"-->
+<div class="modal" id="popuptostop" style="display:none;border:4mm ridge #f2f2f2;position:absolute;top:26%;" >
+  <div class="settings">
+    <div class="overlay">
+    <script>
+      lines="";
+      lines+='<div class="paragraph"><h1><div class="h1-underline" id="underline" style="color:black;">Alerte</div></h1><div id="txtvalue"></div>Le vendeur a reçu votre demande, il vous contactera par email</div>'
+      document.write(lines);
+    </script>
+    <button type="button" class="btn btn-dark" id="btnalert" style="position:relative;left:44%;bottom:5%;background-color: rgb(200, 200, 200);" onclick="closepopup()">Ok</button>'
+</div>
+</div>
+</div>
+
+
+<!-- Dark Mode-->
+<script>
+  if (document.getElementById("imthebody").className=="dark"){
+    document.getElementById("plainte").style.backgroundColor="lightgray";
+    document.getElementById("hrx").className="blackone"
+    document.getElementById("btnalert").className="btn btn-dark";
+    document.getElementById("underline").style="color:white;border-bottom:thick double white;"
+    document.getElementById("txtvalue").style.color="white"
+    document.getElementById("popuptostop").style.border="4mm ridge rgb(10,87,90)";
+  }
+</script>
+<!-- Form Contacter le vendeur-->
+<iframe id="contact_iframe" name="contact_iframe" style="display: none;"></iframe>
+<form action="buyArticle" method="POST" id="BuyAcheteur" target="contact_iframe" style="display:none;">
+  <input type="text" id ="buyName" name ="buyName" value="">
+  <input type="text" id ="buyTitle" name ="buyTitle" value="">
+</form>
+
+<!-- Script Contacter le vendeur-->
+<script>
+  function Buy(){
+    document.getElementById("buyName").value=String(document.getElementById("getName").textContent);
+    document.getElementById("buyTitle").value=String(document.getElementById("getTitle").textContent);
+    document.getElementById("BuyAcheteur").submit();
+    document.getElementById("popuptostop").style.display="block";
+  }
+</script>
+
+<!-- fonction pour fermer le popup-->
+<script>
+  function closepopup(){
+    document.getElementById("popuptostop").style.display="none"
+  }
+</script>
+</body>
+</html>
+
+
+	
